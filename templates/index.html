@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Journey Excel Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">CSV to user journey report</p>
+        <h1>Transform raw event exports into a clean Excel analytics file.</h1>
+        <p class="hero-copy">
+          Upload one or more CSV files. The app groups users by Distinct ID,
+          rebuilds journeys, maps URLs to page names, and returns one combined workbook.
+        </p>
+      </section>
+
+      <section class="panel" aria-label="Upload CSV files">
+        {% if error %}
+          <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        {% if success %}
+          <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+
+        <form class="upload-form" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+          <label class="file-card" for="files">
+            <span class="file-card-title">Choose CSV files</span>
+            <span class="file-card-copy">You can select multiple Mixpanel-style CSV exports at once.</span>
+            <input id="files" name="files" type="file" accept=".csv,text/csv" multiple required>
+          </label>
+
+          <button class="primary-button" type="submit">Process files</button>
+        </form>
+
+        {% if download_url %}
+          <div class="download-area">
+            <p>{{ output_filename }} is ready.</p>
+            <a class="download-button" href="{{ download_url }}">Download Excel report</a>
+          </div>
+        {% endif %}
+      </section>
+
+      <section class="notes">
+        <div>
+          <h2>Required columns</h2>
+          <p>Distinct ID, Event Name, Time, cta_name, Current URL</p>
+        </div>
+        <div>
+          <h2>Static mapping</h2>
+          <p>URL_to_Page.xlsx is stored on the server and used automatically.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

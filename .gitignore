@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+final_combined_output.xlsx
+uploads/*
+processed/*
+!uploads/.gitkeep
+!processed/.gitkeep
